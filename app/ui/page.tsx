@@ -1,15 +1,16 @@
-import { BottomNav, Button, Chip, Header, Icon, Tag } from "@/shared/ui";
+import { BottomNav, Button, Chip, Header, Icon, Page, Tag } from "@/shared/ui";
+import { Demo } from "./Demo";
 import s from "./page.module.css";
 
 // 컴포넌트 목록. Figma 라이브러리 페이지와 같은 순서입니다. 새 컴포넌트를 만들면 여기에도 놓습니다.
 const MODES = ["filled", "outlined", "neutral", "tonal", "text"] as const;
 const SIZES = ["large", "medium", "small"] as const;
-const ICONS = ["지도", "가게", "작품", "마이", "신청", "운영 리포트", "이전"] as const;
+const ICONS = ["지도", "가게", "작품", "마이", "신청", "운영 리포트", "이전", "아래", "닫기", "완료"] as const;
 
 export default function UiPage() {
   return (
-    <main className={s.page}>
-      <Header title="컴포넌트 목록" back />
+    <Page header={<Header title="컴포넌트 목록" back />} nav={<BottomNav role="merchant" active="신청" />}>
+      <div className={s.list}>
       <section>
         <h2>Button</h2>
         {MODES.map((mode) => (
@@ -33,11 +34,12 @@ export default function UiPage() {
         <h2>Icon</h2>
         <div className={s.row}>{ICONS.map((n) => <span key={n} className={s.icon}><Icon name={n} />{n}</span>)}</div>
       </section>
+      <Demo />
       <section>
-        <h2>BottomNav</h2>
-        <p>role=&quot;merchant&quot; active=&quot;신청&quot; (아래 고정, PC에서는 왼쪽)</p>
+        <h2>BottomNav · Page</h2>
+        <p>role=&quot;merchant&quot; active=&quot;신청&quot;. 휴대폰은 아래, PC는 왼쪽. 화면 전체는 Page가 감쌉니다.</p>
       </section>
-      <BottomNav role="merchant" active="신청" />
-    </main>
+      </div>
+    </Page>
   );
 }

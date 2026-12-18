@@ -59,3 +59,52 @@
   .nav { inset: 0 auto 0 0; width: 96px; flex-direction: column; justify-content: flex-start; gap: 8px; padding: 24px 0; border-top: 0; border-right: 1px solid var(--line-1); }
   .navItem { flex: 0 0 auto; padding: 8px 0; }
 }
+
+/* Tabs: 위쪽 탭 줄 */
+.tabs { display: flex; border-bottom: 1px solid var(--line-1); }
+.tab { flex: 1; height: 48px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--font-2); font: var(--text-body); font-size: 15px; cursor: pointer; }
+.tab[aria-selected="true"] { border-bottom-color: var(--primary-3); color: var(--primary-3); font-weight: 700; }
+.tab:focus-visible { outline: 2px solid var(--primary-3); outline-offset: -2px; }
+
+/* TextField, Dropdown: 라벨 위, 예시는 라벨 옆 */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.fieldLabel { display: flex; align-items: baseline; gap: 6px; font: var(--text-body-bold); color: var(--font-1); }
+.fieldHint { font: var(--text-caption); color: var(--font-3); }
+.fieldError { font: var(--text-caption); color: #c4314b; }
+.input, .select {
+  width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--radius);
+  background: var(--bg-1); color: var(--font-1); font: var(--text-subtitle); font-weight: 400;
+}
+.input:focus, .select:focus { outline: 2px solid var(--primary-3); outline-offset: -1px; border-color: transparent; }
+.input[aria-invalid="true"] { border-color: #c4314b; }
+.select {
+  appearance: none; padding-right: 40px; cursor: pointer;
+  background: var(--bg-1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none'%3E%3Cpath d='M7 10l5 5 5-5' stroke='%2350317c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+
+/* Dialog: 가운데 팝업 (브라우저 기본 <dialog>) */
+.dialog { width: min(100% - 32px, 400px); padding: 20px; border: 0; border-radius: 16px; background: var(--bg-1); color: var(--font-1); box-shadow: 0 8px 50px rgb(0 0 0 / .2); }
+.dialog::backdrop { background: rgb(37 34 57 / .4); }
+.dialogHead { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.dialogHead h2 { flex: 1; margin: 0; font: var(--text-title); }
+.dialogClose { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--pill); background: var(--bg-2); color: var(--font-1); cursor: pointer; }
+.dialogBody { display: flex; flex-direction: column; gap: 12px; }
+
+/* Stepper: 단계 표시 */
+.steps { display: flex; margin: 0; padding: 12px 0; list-style: none; }
+.step { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font: var(--text-body); color: var(--font-3); text-align: center; }
+.step + .step::before { content: ""; position: absolute; top: 14px; right: calc(50% + 18px); left: calc(-50% + 18px); height: 2px; background: var(--line-1); }
+.step[data-state="done"] + .step::before { background: var(--primary-3); }
+.dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--pill); background: var(--bg-2); font: var(--text-caption-bold); }
+.step[data-state="done"] .dot { background: var(--primary-1); color: var(--primary-3); }
+.step[data-state="current"] { color: var(--primary-3); font-weight: 700; }
+.step[data-state="current"] .dot { background: var(--primary-3); color: var(--font-inverse); }
+
+/* Page: 화면 틀. 휴대폰은 꽉 차게, PC는 가운데 + 왼쪽 메뉴 자리 */
+.page { min-height: 100dvh; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+.pageBody { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; }
+@media (min-width: 900px) {
+  .page { padding: 0 0 32px 96px; }
+  .pageInner { max-width: 640px; margin: 0 auto; }
+  .pageWide .pageInner { max-width: 1200px; }
+}

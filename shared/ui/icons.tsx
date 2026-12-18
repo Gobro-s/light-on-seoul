@@ -15,6 +15,9 @@ const paths = {
   ),
   "운영 리포트": <path {...P} d="M3.375 4.33333V19.6667H20.625M8.16667 14.875V11.0417M12.9583 14.875V5.29167M17.75 14.875V8.16667" />,
   이전: <path {...P} strokeWidth={2.10833} d="M14.875 5.29167L8.16666 12L14.875 18.7083" />,
+  아래: <path {...P} strokeWidth={1.8} d="M7 10l5 5 5-5" />,
+  닫기: <path {...P} strokeWidth={1.8} d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
+  완료: <path {...P} strokeWidth={2} d="M6 12.5l4 4 8-9" />,
 };
 
 export type IconName = keyof typeof paths;
