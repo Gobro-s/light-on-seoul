@@ -1,0 +1,61 @@
+/* shared/ui 컴포넌트 모양. 값은 tokens.css의 변수만 씁니다. */
+
+/* Button: mode × size × border (Figma Button과 같은 이름) */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid transparent; border-radius: var(--radius);
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: opacity .15s;
+}
+.button:disabled { opacity: .4; cursor: default; }
+.button:not(:disabled):active { opacity: .75; }
+.button:focus-visible, .chip:focus-visible, .navItem:focus-visible, .back:focus-visible { outline: 2px solid var(--primary-3); outline-offset: 2px; }
+.large  { height: 52px; padding: 0 24px; font: var(--text-subtitle); }
+.medium { height: 48px; padding: 0 20px; font: var(--text-body-bold); }
+.small  { height: 36px; padding: 0 14px; font: var(--text-caption-bold); }
+.round  { border-radius: var(--pill); }
+.full   { display: flex; width: 100%; }
+.filled   { background: var(--primary-3); color: var(--font-inverse); }
+.outlined { background: var(--bg-1); border-color: var(--primary-2); color: var(--primary-4); }
+.neutral  { background: var(--bg-1); border-color: var(--line-2); color: var(--font-1); }
+.tonal    { background: var(--bg-2); color: var(--font-2); }
+.text     { background: transparent; color: var(--primary-3); }
+
+/* Chip */
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  height: 44px; padding: 0 16px; border-radius: var(--pill);
+  border: 1px solid var(--line-3); background: var(--bg-1); color: var(--font-1);
+  font: var(--text-body); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--primary-4); border-color: var(--primary-4); color: var(--font-inverse); }
+
+/* Tag */
+.tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--pill); font: var(--text-caption-bold); border: 1px solid transparent; }
+.tag-default { background: var(--bg-1); border-color: var(--line-3); color: var(--font-1); }
+.tag-accent  { background: var(--primary-1); color: var(--primary-3); }
+.tag-muted   { background: var(--bg-2); color: var(--font-3); }
+.tag-inverse { background: var(--primary-3); color: var(--font-inverse); }
+
+/* Header: 폭은 부모를 따릅니다 */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  display: grid; grid-template-columns: 56px 1fr 56px; align-items: center;
+  height: 56px; background: var(--bg-1);
+}
+.header h1 { grid-column: 2; margin: 0; text-align: center; font: var(--text-title); color: var(--font-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.back { grid-column: 1; justify-self: center; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 10px; background: none; color: var(--font-1); cursor: pointer; }
+.headerEnd { grid-column: 3; justify-self: center; }
+
+/* BottomNav: 휴대폰은 아래 고정, 900px 이상은 왼쪽 세로 막대 */
+.nav {
+  position: fixed; inset: auto 0 0 0; z-index: 10;
+  display: flex; padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  background: var(--bg-1); border-top: 1px solid var(--line-1);
+}
+.navItem { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--font-2); font: var(--text-body); text-decoration: none; }
+.navItem[aria-current="page"] { color: var(--primary-3); font: var(--text-body-bold); }
+@media (min-width: 900px) {
+  .nav { inset: 0 auto 0 0; width: 96px; flex-direction: column; justify-content: flex-start; gap: 8px; padding: 24px 0; border-top: 0; border-right: 1px solid var(--line-1); }
+  .navItem { flex: 0 0 auto; padding: 8px 0; }
+}
